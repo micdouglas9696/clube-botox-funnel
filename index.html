@@ -145,16 +145,11 @@
         /* ===== MOBILE OPTIMIZATIONS ===== */
         @media (max-width: 768px) {
             .hero-overlay {
-                background: linear-gradient(to bottom, rgba(255, 248, 243, 0.97) 50%, rgba(255, 248, 243, 0.85) 100%);
+                background: linear-gradient(to bottom, rgba(255, 248, 243, 0.15) 0%, rgba(255, 248, 243, 0.45) 35%, rgba(255, 248, 243, 0.85) 65%, rgba(255, 248, 243, 1) 100%);
             }
             .py-section-gap {
-                padding-top: 64px !important;
+                padding-top: 7rem !important;
                 padding-bottom: 64px !important;
-            }
-
-            /* Hero mobile adjustments */
-            section.min-h-screen {
-                min-height: 85vh;
             }
 
             /* Gallery grid: 2 columns on mobile for a compact, scrollable view */
@@ -265,6 +260,23 @@
                 font-size: 0.65rem !important;
             }
         }
+
+        /* ===== SUPERCASOS MARQUEE TICKER ===== */
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 18s linear infinite;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
+        @keyframes softPulse {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; }
+        }
+        .ticker-pulse { animation: softPulse 2.5s ease-in-out infinite; }
 
         /* ===== PULSATING URGENCY BADGE ===== */
         @keyframes urgencyPulse {
@@ -408,18 +420,17 @@
 <img alt="Dra. Renata Bayma Logo" class="h-16 w-auto object-contain brightness-0" src="logo.png"/>
 </div>
 <nav class="hidden md:flex gap-10 items-center">
-<a class="text-[11px] font-semibold text-on-surface-variant hover:text-secondary transition-colors letter-spacing-widest uppercase" href="#beneficios">BENEFÍCIOS</a>
-<a class="text-[11px] font-semibold text-on-surface-variant hover:text-secondary transition-colors letter-spacing-widest uppercase" href="#clube">O CLUBE</a>
-<a class="text-[11px] font-semibold text-on-surface-variant hover:text-secondary transition-colors letter-spacing-widest uppercase" href="#depoimentos">DEPOIMENTOS</a>
+<a class="text-[11px] font-semibold text-on-surface-variant hover:text-secondary transition-colors letter-spacing-widest uppercase cursor-pointer" onclick="restartFunnel()">DIAGNÓSTICO</a>
+<a class="text-[11px] font-semibold text-on-surface-variant hover:text-secondary transition-colors letter-spacing-widest uppercase" href="#faq">DÚVIDAS FREQUENTES</a>
 </nav>
 <div class="flex items-center gap-4">
 <a class="hidden sm:flex items-center gap-3 bg-[#25D366] text-white text-[10px] font-bold px-6 py-4 letter-spacing-widest hover:bg-[#1dba57] transition-all active:scale-95 uppercase rounded-sm" href="https://wa.me/5581981803520" target="_blank" rel="noopener noreferrer">
     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     <span class="hidden lg:block">(81) 98180-3520</span>
 </a>
-<a class="hidden sm:block bg-primary text-on-primary text-[10px] font-bold px-8 py-4 letter-spacing-widest hover:bg-secondary transition-all active:scale-95 uppercase" href="#planos">
+<button onclick="scrollToFunnelOrPlans()" class="hidden sm:block bg-primary text-on-primary text-[10px] font-bold px-8 py-4 letter-spacing-widest hover:bg-secondary transition-all active:scale-95 uppercase rounded-sm">
     FAZER PARTE DO CLUBE
-</a>
+</button>
 <!-- Mobile Menu Button -->
 <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center p-2 text-primary hover:text-secondary transition-colors" aria-label="Abrir Menu">
     <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -442,9 +453,8 @@
     </div>
     
     <nav class="flex flex-col gap-8 items-center justify-center my-auto">
-        <a class="text-lg font-bold text-primary hover:text-secondary transition-colors letter-spacing-widest uppercase" href="#beneficios">BENEFÍCIOS</a>
-        <a class="text-lg font-bold text-primary hover:text-secondary transition-colors letter-spacing-widest uppercase" href="#clube">O CLUBE</a>
-        <a class="text-lg font-bold text-primary hover:text-secondary transition-colors letter-spacing-widest uppercase" href="#depoimentos">DEPOIMENTOS</a>
+        <a class="text-lg font-bold text-primary hover:text-secondary transition-colors letter-spacing-widest uppercase cursor-pointer" onclick="restartFunnel()">DIAGNÓSTICO</a>
+        <a class="text-lg font-bold text-primary hover:text-secondary transition-colors letter-spacing-widest uppercase" href="#faq">DÚVIDAS FREQUENTES</a>
     </nav>
     
     <div class="flex flex-col gap-4 items-stretch w-full mb-12">
@@ -452,406 +462,347 @@
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
             <span>FALAR NO WHATSAPP</span>
         </a>
-        <a class="bg-primary text-on-primary text-[11px] font-bold py-6 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase" href="#planos">
+        <button onclick="scrollToFunnelOrPlans()" class="bg-primary text-on-primary text-[11px] font-bold py-6 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase rounded-sm">
             FAZER PARTE DO CLUBE
-        </a>
+        </button>
     </div>
 </div>
 
-<!-- Hero Section -->
-<section class="relative min-h-screen flex items-center overflow-hidden">
-<div class="absolute inset-0 z-0">
-<img alt="Clínica Dra. Renata Bayma" class="w-full h-full object-cover object-center scale-105 zoom-out-entry" src="PHOTO-2026-06-15-15-42-49.jpg"/>
-<div class="absolute inset-0 hero-overlay"></div>
-</div>
-<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full pt-32 pb-20">
-<div class="max-w-2xl fade-in">
-<span class="text-[12px] font-bold text-secondary uppercase letter-spacing-extra block mb-3 md:mb-8">EXPERIÊNCIA PREMIUM</span>
-<h1 class="text-4xl md:text-7xl lg:text-8xl text-primary mb-3 md:mb-8 leading-[1.05] tracking-tight">CLUBE DO BOTOX BAYMA SKIN</h1>
-<p class="headline-font text-xl md:text-3xl italic text-on-surface-variant mb-4 md:mb-10 leading-relaxed">Expressão leve, prevenção e resultados o ano inteiro.</p>
-<p class="text-base md:text-lg text-on-surface-variant/80 max-w-lg mb-10 md:mb-16 leading-relaxed">
-                <span class="hidden md:inline">O Clube do Botox foi criado para todos que valorizam resultados naturais, acompanhamento próximo e um plano estruturado para manter a beleza ao longo do ano. Mais do que aplicações programadas, você passa a contar com uma estratégia contínua de prevenção e rejuvenescimento.</span>
-                <span class="md:hidden">Resultados naturais com acompanhamento contínuo e plano de cuidados personalizado pela Dra. Renata Bayma.</span>
-            </p>
-<div class="flex flex-col sm:flex-row gap-8 items-start">
-<a class="bg-primary text-on-primary text-[11px] md:text-[12px] font-bold px-10 md:px-14 py-5 md:py-7 letter-spacing-widest text-center hover:bg-secondary transition-all shadow-2xl inline-block uppercase w-full sm:w-auto" href="#planos">
-                    QUERO FAZER PARTE DO CLUBE
-                </a>
-</div>
-</div>
-<!-- Floating Badge -->
-<div class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 fade-in" style="animation-delay: 0.5s;">
-<div class="relative">
-<div class="w-[450px] h-[650px] rounded-full overflow-hidden border border-secondary/20 p-4">
-<img alt="Clínica Dra. Renata Bayma" class="w-full h-full object-cover rounded-full opacity-60 hover:opacity-100 transition-all duration-1000" src="PHOTO-2026-06-15-15-42-49.jpg"/>
-</div>
-<div class="absolute top-1/3 -left-20 bg-white/95 backdrop-blur-md p-12 border border-secondary/10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] max-w-[260px]">
-<div class="h-px w-12 bg-secondary mb-6"></div>
-<p class="headline-font text-7xl text-primary leading-none mb-2">12</p>
-<p class="text-[10px] font-bold text-secondary uppercase letter-spacing-widest leading-loose">Meses de cuidado estratégico ininterrupto</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Statement Banner -->
-<section class="bg-primary py-20 md:py-48 relative overflow-hidden">
-    <div class="absolute inset-0 flex justify-center items-center opacity-[0.03] pointer-events-none">
-        <img alt="" class="h-full w-auto object-contain brightness-0 invert" src="logo.png"/>
-    </div>
-    <div class="px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto text-center relative z-10">
-        <h2 class="text-2xl md:text-5xl text-on-primary italic leading-[1.4] font-light">
-            "Enquanto o Botox cuida da expressão, os benefícios exclusivos do Clube cuidam da qualidade da sua pele."
-        </h2>
-    </div>
-</section>
+<!-- Main Interactive Diagnostic Widget -->
+<div id="diagnostic-funnel" class="relative">
 
-<!-- Como Funciona Section -->
-<section class="py-section-gap bg-surface px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden" id="como-funciona">
-    <div class="text-center mb-12 md:mb-24 max-w-3xl mx-auto">
-        <span class="text-[11px] font-bold text-secondary uppercase letter-spacing-extra block mb-2 md:mb-6">COMO FUNCIONA</span>
-        <h2 class="text-4xl md:text-6xl text-primary mb-4 md:mb-10 leading-tight">Como Funciona o Clube</h2>
-        <p class="headline-font text-xl text-on-surface-variant italic font-light">
-            <span class="hidden md:inline">O Clube do Botox oferece planos anuais com sessões regulares de aplicação de toxina botulínica, garantindo um cuidado contínuo com a sua aparência. Ao se tornar membro, você recebe um atendimento personalizado, com tratamentos que atendem às suas necessidades específicas.</span>
-            <span class="md:hidden">Planos anuais com sessões regulares e atendimento personalizado para cuidar da sua aparência o ano todo.</span>
-        </p>
-    </div>
-
-    <!-- Center Monogram & Benefits Layout -->
-    <div class="relative max-w-5xl mx-auto mt-20">
-        <!-- Background decorative circles -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full border border-secondary/5 pointer-events-none hidden md:block"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full border border-secondary/10 pointer-events-none hidden md:block"></div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-            <!-- Left Side Benefits -->
-            <div class="md:col-span-4 flex flex-col gap-16 md:text-right">
-                <!-- Benefit 1 -->
-                <div class="relative group">
-                    <div class="flex items-center md:justify-end gap-4 mb-4">
-                        <span class="material-symbols-outlined text-secondary text-2xl md:hidden">check_circle</span>
-                        <h3 class="text-2xl text-primary font-medium">Vantagens Exclusivas</h3>
-                        <span class="material-symbols-outlined text-secondary text-2xl hidden md:block">check_circle</span>
-                    </div>
-                    <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
-                        <span class="hidden md:inline">Descontos especiais e condições exclusivas em outros procedimentos estéticos da clínica ao longo do ano.</span>
-                        <span class="md:hidden">Descontos e condições exclusivas em procedimentos da clínica.</span>
-                    </p>
-                </div>
-
-                <!-- Benefit 2 -->
-                <div class="relative group">
-                    <div class="flex items-center md:justify-end gap-4 mb-4">
-                        <span class="material-symbols-outlined text-secondary text-2xl md:hidden">check_circle</span>
-                        <h3 class="text-2xl text-primary font-medium">Resultados Consistentes</h3>
-                        <span class="material-symbols-outlined text-secondary text-2xl hidden md:block">check_circle</span>
-                    </div>
-                    <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
-                        <span class="hidden md:inline">Manutenção preventiva e contínua dos efeitos do Botox, evitando o retorno total das rugas de expressão.</span>
-                        <span class="md:hidden">Manutenção contínua, sem retorno total das rugas.</span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- Center Monogram -->
-            <div class="md:col-span-4 flex justify-center py-8 md:py-0">
-                <div class="monogram-circle relative w-52 h-52 md:w-80 md:h-80 rounded-full bg-surface-container-low border border-secondary/20 flex items-center justify-center p-8 shadow-2xl transition-all duration-1000 hover:scale-105">
-                    <div class="absolute inset-4 rounded-full border border-secondary/10 animate-[spin_60s_linear_infinite]"></div>
-                    <img alt="Monograma Dra. Renata Bayma" class="w-1/2 h-auto object-contain brightness-0 filter-gold opacity-90 transition-transform duration-[2s] hover:rotate-12" src="logo.png"/>
-                </div>
-            </div>
-
-            <!-- Right Side Benefits -->
-            <div class="md:col-span-4 flex flex-col gap-16">
-                <!-- Benefit 3 -->
-                <div class="relative group">
-                    <div class="flex items-center gap-4 mb-4">
-                        <span class="material-symbols-outlined text-secondary text-2xl">check_circle</span>
-                        <h3 class="text-2xl text-primary font-medium">Economia</h3>
-                    </div>
-                    <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
-                        <span class="hidden md:inline">Descontos e condições de pagamento facilitadas, com parcelamento anual muito mais atrativo que sessões individuais.</span>
-                        <span class="md:hidden">Parcelamento atrativo — muito melhor que sessões avulsas.</span>
-                    </p>
-                </div>
-
-                <!-- Benefit 4 -->
-                <div class="relative group">
-                    <div class="flex items-center gap-4 mb-4">
-                        <span class="material-symbols-outlined text-secondary text-2xl">check_circle</span>
-                        <h3 class="text-2xl text-primary font-medium">Conveniência</h3>
-                    </div>
-                    <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
-                        <span class="hidden md:inline">Agendamentos prioritários para suas sessões de retorno, garantindo flexibilidade e encaixes na sua agenda.</span>
-                        <span class="md:hidden">Agendamentos prioritários com flexibilidade na agenda.</span>
-                    </p>
+    <!-- Step 0: Hero / Start Landing -->
+    <section id="step-hero" class="relative min-h-screen md:min-h-[80vh] flex items-end md:items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img alt="Clínica Dra. Renata Bayma" class="w-full h-full object-cover object-center scale-110 md:scale-105 zoom-out-entry" src="PHOTO-2026-06-15-15-42-48.jpg"/>
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full pb-12 md:pt-32 md:pb-20">
+            <div class="max-w-2xl mx-auto md:mx-0 text-center md:text-left fade-in">
+                <h1 class="text-[2.25rem] md:text-6xl lg:text-7xl text-primary mb-4 md:mb-6 leading-[1.08] tracking-tight font-headline">Clube Botox<br class="hidden md:block"/> Bayma Skin</h1>
+                <div class="w-12 h-[2px] bg-secondary mx-auto md:mx-0 mb-5 md:mb-8"></div>
+                <p class="headline-font text-lg md:text-2xl italic text-on-surface-variant mb-8 md:mb-10 leading-relaxed font-light max-w-lg mx-auto md:mx-0">Descubra o plano ideal para manter sua expressão leve, natural e rejuvenescida o ano inteiro.</p>
+                <div class="flex flex-col sm:flex-row gap-3 md:gap-4 items-center md:items-start w-full sm:w-auto">
+                    <button onclick="startDiagnostic()" class="bg-primary text-on-primary text-[10px] md:text-[12px] font-bold px-10 md:px-14 py-5 md:py-6 letter-spacing-widest text-center hover:bg-secondary transition-all shadow-2xl uppercase w-full sm:w-auto active:scale-95 rounded-sm">
+                        DESCOBRIR MEU PLANO DO CLUBE
+                    </button>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Features Section -->
-<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="beneficios">
-    <div class="text-center mb-10 md:mb-16 max-w-3xl mx-auto">
-        <span class="text-[11px] font-bold text-secondary uppercase letter-spacing-extra block mb-2 md:mb-6">A EXPERIÊNCIA</span>
-        <h2 class="text-2xl md:text-6xl text-primary leading-tight mobile-heading">O que você ganha ao fazer parte do Clube?</h2>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto px-4">
-        <!-- Step 1 -->
-        <div class="bg-surface-container-low border border-secondary/15 p-8 flex flex-col gap-6 shadow-sm hover:shadow-lg hover:border-secondary/35 hover:-translate-y-1 transition-all duration-300 relative group overflow-hidden">
-            <div class="absolute -right-4 -bottom-10 text-9xl font-headline font-black text-secondary/5 group-hover:text-secondary/10 group-hover:scale-110 transition-all duration-500 pointer-events-none select-none">01</div>
-            <div class="w-12 h-12 rounded-full bg-primary border border-secondary/30 flex items-center justify-center text-secondary font-bold text-lg z-10">
-                01
+    <!-- Steps 1-4: The Quiz Screen -->
+    <section id="step-quiz" class="hidden pt-36 pb-16 md:py-24 bg-surface min-h-[80vh] md:min-h-[75vh] flex items-center">
+        <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+            <!-- Progress Tracker -->
+            <div class="max-w-4xl mx-auto mb-4 md:mb-10">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-[10px] font-bold text-secondary uppercase letter-spacing-widest">PASSO <span id="quiz-progress-num">1</span> DE 4</span>
+                    <span class="text-xs text-on-surface-variant/70 font-semibold tracking-wider uppercase font-body" id="quiz-step-title">Áreas de Desconforto</span>
+                </div>
+                <div class="w-full h-1 bg-secondary/15 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-secondary transition-all duration-500" style="width: 25%;"></div>
+                </div>
             </div>
-            <div class="z-10">
-                <h3 class="text-xl font-bold text-primary mb-3 font-body">Expressão mais leve o ano todo</h3>
-                <p class="text-on-surface-variant text-sm leading-relaxed">
-                    Sem altos e baixos entre uma aplicação e outra, mantendo a constância da sua melhor versão.
+
+            <!-- Supercasos Marquee Ticker Bar (mobile only) -->
+            <div class="max-w-4xl mx-auto mb-5 lg:hidden overflow-hidden bg-secondary/[0.06] border border-secondary/15 rounded-sm cursor-pointer ticker-pulse" onclick="openCarouselModalByCurrentStep()">
+                <div class="ticker-track py-2">
+                    <span class="flex items-center gap-2 px-6 text-[9px] font-bold text-secondary uppercase tracking-widest whitespace-nowrap"><span class="material-symbols-outlined text-[11px]">auto_awesome</span> Ver Supercasos Reais &nbsp;·&nbsp; Antes & Depois &nbsp;·&nbsp; Resultados Comprovados &nbsp;·&nbsp;</span>
+                    <span class="flex items-center gap-2 px-6 text-[9px] font-bold text-secondary uppercase tracking-widest whitespace-nowrap"><span class="material-symbols-outlined text-[11px]">auto_awesome</span> Ver Supercasos Reais &nbsp;·&nbsp; Antes & Depois &nbsp;·&nbsp; Resultados Comprovados &nbsp;·&nbsp;</span>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-stretch">
+                <!-- Left Side: Interactive Question Panel -->
+                <div class="lg:col-span-7 flex flex-col justify-between min-h-[380px] md:min-h-[450px]">
+                    <div>
+                        <!-- Question 1: Queixas -->
+                        <div id="quiz-q1" class="quiz-question-container fade-in">
+                            <h2 class="text-xl md:text-3xl text-primary font-headline mb-3 md:mb-4 leading-tight">O que mais incomoda você na sua expressão facial atualmente?</h2>
+                            <p class="text-[11px] md:text-xs text-on-surface-variant/80 mb-4 md:mb-6 uppercase letter-spacing-widest">Selecione uma ou mais opções abaixo:</p>
+                            
+                            
+                            <div class="flex flex-col gap-2.5 md:gap-3">
+                                <label class="flex items-center gap-3 md:gap-4 p-3 md:p-4 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="checkbox" name="queixas" value="testa" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 rounded focus:ring-secondary text-secondary" onchange="updateQuizPreview('testa')">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Linhas na testa (Rugas Frontais)</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Linhas horizontais ao levantar as sobrancelhas</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center gap-3 md:gap-4 p-3 md:p-4 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="checkbox" name="queixas" value="glabela" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 rounded focus:ring-secondary text-secondary" onchange="updateQuizPreview('glabela')">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Rugas entre as sobrancelhas (Glabela)</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Aspecto de bravo ou tenso ao franzir a testa</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center gap-3 md:gap-4 p-3 md:p-4 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="checkbox" name="queixas" value="olhos" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 rounded focus:ring-secondary text-secondary" onchange="updateQuizPreview('olhos')">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Rugas ao redor dos olhos (Pés de Galinha)</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Linhas finas que se marcam ao sorrir</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center gap-3 md:gap-4 p-3 md:p-4 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="checkbox" name="queixas" value="pescoco" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 rounded focus:ring-secondary text-secondary" onchange="updateQuizPreview('pescoco')">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Flacidez no pescoço/colo (Platisma)</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Perda de contorno mandibular e linhas verticais</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question 2: Objetivo -->
+                        <div id="quiz-q2" class="quiz-question-container hidden fade-in">
+                            <h2 class="text-xl md:text-3xl text-primary font-headline mb-3 md:mb-4 leading-tight">Qual estilo de resultado você prefere para o seu tratamento?</h2>
+                            <p class="text-[11px] md:text-xs text-on-surface-variant/80 mb-4 md:mb-6 uppercase letter-spacing-widest">Escolha a opção que mais se alinha aos seus desejos:</p>
+                            
+                            
+                            <div class="flex flex-col gap-2.5 md:gap-3">
+                                <label class="flex items-center gap-3 md:gap-4 p-3.5 md:p-5 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="radio" name="objetivo" value="natural" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 focus:ring-secondary text-secondary" checked>
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Super natural e preventivo</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Apenas suavizar expressões, preservando total movimentação</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center gap-3 md:gap-4 p-3.5 md:p-5 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="radio" name="objetivo" value="moderado" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 focus:ring-secondary text-secondary">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Efeito moderado / Suave</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Pele descansada com movimento leve e controlado</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center gap-3 md:gap-4 p-3.5 md:p-5 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="radio" name="objetivo" value="completo" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 focus:ring-secondary text-secondary">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Efeito completo / Pele lisa</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Redução máxima das linhas, paralisação firme e duradoura</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question 3: Urgência -->
+                        <div id="quiz-q3" class="quiz-question-container hidden fade-in">
+                            <h2 class="text-xl md:text-3xl text-primary font-headline mb-3 md:mb-4 leading-tight">Quando você pretende dar início ao seu planejamento anual?</h2>
+                            <p class="text-[11px] md:text-xs text-on-surface-variant/80 mb-4 md:mb-6 uppercase letter-spacing-widest">Sua disponibilidade é muito importante:</p>
+                            
+                            
+                            <div class="flex flex-col gap-2.5 md:gap-3">
+                                <label class="flex items-center gap-3 md:gap-4 p-3.5 md:p-5 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="radio" name="urgencia" value="imediato" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 focus:ring-secondary text-secondary" checked>
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Imediatamente / Este mês</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Quero iniciar meus retornos estéticos já nas próximas semanas</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center gap-3 md:gap-4 p-3.5 md:p-5 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="radio" name="urgencia" value="breve" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 focus:ring-secondary text-secondary">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Nos próximos 30 a 60 dias</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Estou programando o melhor momento para iniciar</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center gap-3 md:gap-4 p-3.5 md:p-5 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="radio" name="urgencia" value="pesquisa" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 focus:ring-secondary text-secondary">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Apenas pesquisando / Sem pressa</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Gostaria de conhecer o funcionamento para um plano futuro</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+ 
+                        <!-- Question 4: Frequência -->
+                        <div id="quiz-q4" class="quiz-question-container hidden fade-in">
+                            <h2 class="text-xl md:text-3xl text-primary font-headline mb-3 md:mb-4 leading-tight">Com qual frequência você costuma aplicar toxina botulínica?</h2>
+                            <p class="text-[11px] md:text-xs text-on-surface-variant/80 mb-4 md:mb-6 uppercase letter-spacing-widest">Essencial para determinarmos a constância ideal:</p>
+                            
+                            
+                            <div class="flex flex-col gap-2.5 md:gap-3">
+                                <label class="flex items-center gap-3 md:gap-4 p-3.5 md:p-5 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="radio" name="frequencia" value="nunca" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 focus:ring-secondary text-secondary" checked>
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Nunca apliquei / Seria a minha primeira vez</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Quero iniciar um cuidado preventivo estruturado</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center gap-3 md:gap-4 p-3.5 md:p-5 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="radio" name="frequencia" value="uma" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 focus:ring-secondary text-secondary">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Costumo aplicar 1 vez ao ano</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Faço apenas quando percebo que o efeito acabou totalmente</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center gap-3 md:gap-4 p-3.5 md:p-5 border border-secondary/15 bg-surface-container-low hover:bg-surface-container hover:border-secondary/40 cursor-pointer transition-all duration-200 group rounded-sm">
+                                    <input type="radio" name="frequencia" value="duas" class="w-4.5 h-4.5 md:w-5 md:h-5 accent-secondary border-secondary/30 focus:ring-secondary text-secondary">
+                                    <div class="flex flex-col">
+                                        <span class="text-xs md:text-sm font-semibold text-primary font-body">Aplico 2 ou mais vezes ao ano (manutenção)</span>
+                                        <span class="text-[10px] md:text-xs text-on-surface-variant/70">Procuro manter a pele lisa constantemente e economizar</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <!-- Navigation Action Bar -->
+                    <div class="flex gap-4 mt-6 pt-4 border-t border-secondary/10">
+                        <button id="quiz-btn-prev" onclick="prevQuizStep()" class="hidden border border-primary/25 text-primary hover:bg-surface-container-low text-[10px] font-bold px-8 py-4 letter-spacing-widest transition-all uppercase rounded-sm">
+                            Voltar
+                        </button>
+                        <button id="quiz-btn-next" onclick="nextQuizStep()" class="bg-primary text-on-primary hover:bg-secondary text-[10px] font-bold px-10 py-4 letter-spacing-widest transition-all uppercase rounded-sm flex-1 md:flex-initial text-center shadow-md active:scale-95">
+                            Avançar
+                        </button>
+                    </div>
+                </div>
+ 
+                <!-- Right Side: Proof & Clinical Results (Dynamic Panel) - Hidden on Mobile, shown on Desktop -->
+                <div class="hidden lg:flex lg:col-span-5 flex-col justify-between bg-surface-container border border-secondary/15 p-6 md:p-8 rounded-sm shadow-sm cursor-pointer hover:border-secondary/40 hover:shadow-md transition-all duration-200" onclick="openCarouselModalByCurrentStep()">
+                    <div>
+                        <span class="text-[9px] font-black text-secondary uppercase letter-spacing-widest block mb-4">Caso Clínico Real do Clube</span>
+                        <div class="aspect-[4/5] overflow-hidden relative mb-6 rounded-sm border border-secondary/10 bg-[#241812] shadow-md">
+                            <img id="quiz-preview-img" src="resultado_final_4.jpg" alt="Caso clínico" class="w-full h-full object-cover transition-all duration-500">
+                            <span class="absolute top-4 left-4 bg-primary/95 text-on-primary text-[8px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 id="quiz-preview-title" class="text-lg font-semibold text-primary font-headline leading-tight mb-2">Linhas da Testa Suavizadas</h4>
+                        <p id="quiz-preview-desc" class="text-xs text-on-surface-variant leading-relaxed">
+                            Suavização das rugas horizontais com preservação da expressão e brilho natural.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 5: The Diagnostic Result Screen -->
+    <section id="step-result" class="hidden pt-32 pb-16 md:py-24 bg-surface min-h-[80vh] md:min-h-[75vh] flex items-center">
+        <div class="px-margin-mobile md:px-margin-desktop max-w-5xl mx-auto w-full">
+            <!-- Mobile: stacked centered / Desktop: side-by-side -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+                
+                <!-- Left: Recommendation Card -->
+                <div class="lg:col-span-7">
+                    <div class="text-center lg:text-left mb-6 lg:mb-8">
+                        <span class="material-symbols-outlined text-secondary text-4xl md:text-5xl animate-pulse">verified</span>
+                        <span class="text-[10px] font-bold text-secondary uppercase letter-spacing-widest block mt-3">DIAGNÓSTICO CONCLUÍDO</span>
+                        <h2 class="text-2xl md:text-5xl text-primary font-headline mt-3 leading-tight">Sua Recomendação</h2>
+                        <div class="w-10 h-[2px] bg-secondary mx-auto lg:mx-0 mt-4"></div>
+                    </div>
+                    
+                    <div class="bg-[#fffcf9] border border-secondary/25 p-6 md:p-10 text-center lg:text-left rounded-sm shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 text-9xl font-headline font-black text-secondary/[0.04] pointer-events-none select-none">BOTOX</div>
+                        
+                        <div class="inline-flex items-center gap-2 bg-secondary/10 border border-secondary/20 px-4 py-1.5 rounded-full mb-5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                            <span class="text-[9px] font-bold text-secondary uppercase tracking-wider">Perfil Recomendado</span>
+                        </div>
+                        
+                        <h3 class="text-xl md:text-3xl font-headline text-primary mb-5">
+                            <span id="diag-profile-name" class="text-secondary font-headline italic">Carregando...</span>
+                        </h3>
+                        
+                        <div class="w-16 h-px bg-secondary/20 mx-auto lg:mx-0 mb-5"></div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <p class="text-sm text-on-surface-variant leading-relaxed font-body font-light">
+                                Indicações ideais para a região de <strong id="diag-queixas-summary" class="text-primary font-semibold">...</strong> com foco em resultado <strong id="diag-objetivo-summary" class="text-primary font-semibold">...</strong>.
+                            </p>
+                            <p class="text-xs text-on-surface-variant/80 leading-relaxed font-body font-light" id="diag-explanation">
+                                A constância recomendada evitará marcas estáticas profundas e manterá a musculatura facial relaxada sem perder a leveza do seu olhar.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-white/75 border border-secondary/10 p-4 rounded-sm flex items-center gap-3 shadow-inner text-left">
+                            <span class="material-symbols-outlined text-secondary text-lg flex-shrink-0">verified</span>
+                            <p class="text-[11px] text-on-surface-variant leading-relaxed">
+                                Retorno sugerido a cada <span id="diag-period-summary" class="font-bold text-primary">...</span> meses com sessões regenerativas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: CTA Buttons -->
+                <div class="lg:col-span-5 flex flex-col gap-3 items-center lg:items-stretch w-full max-w-sm mx-auto lg:max-w-none">
+                    <div class="hidden lg:block text-center mb-4">
+                        <span class="text-[10px] font-bold text-secondary uppercase letter-spacing-widest">PRÓXIMO PASSO</span>
+                        <p class="text-sm text-on-surface-variant/80 mt-2 font-body font-light">Avance para garantir seu plano com valores especiais de lançamento.</p>
+                    </div>
+                    <button onclick="goToLeadForm('recommended')" class="bg-primary text-on-primary hover:bg-secondary text-[10px] font-bold py-5 letter-spacing-widest transition-all uppercase rounded-sm shadow-xl w-full active:scale-95">
+                        Seguir Recomendação
+                    </button>
+                    <button onclick="goToLeadForm('all')" class="border border-primary/30 text-primary hover:bg-surface-container-low text-[10px] font-bold py-4 letter-spacing-widest transition-all uppercase rounded-sm w-full active:scale-95">
+                        Ver Todos os Planos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 6: Contact Lead Form -->
+    <section id="step-form" class="hidden pt-36 pb-16 md:py-24 bg-surface min-h-[80vh] md:min-h-[75vh] flex items-center">
+        <div class="px-margin-mobile md:px-margin-desktop max-w-md mx-auto w-full">
+            <div class="text-center mb-6 md:mb-8">
+                <span class="text-[10px] font-bold text-secondary uppercase letter-spacing-widest block">LIBERAÇÃO DE PREÇOS</span>
+                <h2 class="text-2xl md:text-3xl text-primary font-headline mt-2 leading-tight">Preencha seus dados para ver os planos</h2>
+                <p class="text-xs text-on-surface-variant/80 mt-3 leading-relaxed font-body">
+                    Precisamos de seu contato para gerar seu diagnóstico personalizado e apresentar os valores especiais de lançamento do Clube.
                 </p>
             </div>
-        </div>
 
-        <!-- Step 2 -->
-        <div class="bg-surface-container-low border border-secondary/15 p-8 flex flex-col gap-6 shadow-sm hover:shadow-lg hover:border-secondary/35 hover:-translate-y-1 transition-all duration-300 relative group overflow-hidden">
-            <div class="absolute -right-4 -bottom-10 text-9xl font-headline font-black text-secondary/5 group-hover:text-secondary/10 group-hover:scale-110 transition-all duration-500 pointer-events-none select-none">02</div>
-            <div class="w-12 h-12 rounded-full bg-primary border border-secondary/30 flex items-center justify-center text-secondary font-bold text-lg z-10">
-                02
-            </div>
-            <div class="z-10">
-                <h3 class="text-xl font-bold text-primary mb-3 font-body">Planejamento personalizado</h3>
-                <p class="text-on-surface-variant text-sm leading-relaxed">
-                    Seu tratamento é organizado para que cada manutenção aconteça no momento ideal, sem esperas.
-                </p>
-            </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="bg-surface-container-low border border-secondary/15 p-8 flex flex-col gap-6 shadow-sm hover:shadow-lg hover:border-secondary/35 hover:-translate-y-1 transition-all duration-300 relative group overflow-hidden">
-            <div class="absolute -right-4 -bottom-10 text-9xl font-headline font-black text-secondary/5 group-hover:text-secondary/10 group-hover:scale-110 transition-all duration-500 pointer-events-none select-none">03</div>
-            <div class="w-12 h-12 rounded-full bg-primary border border-secondary/30 flex items-center justify-center text-secondary font-bold text-lg z-10">
-                03
-            </div>
-            <div class="z-10">
-                <h3 class="text-xl font-bold text-primary mb-3 font-body">Acompanhamento próximo</h3>
-                <p class="text-on-surface-variant text-sm leading-relaxed">
-                    Sua evolução é acompanhada minuciosamente, permitindo resultados cada vez mais naturais e harmônicos.
-                </p>
-            </div>
-        </div>
-
-        <!-- Step 4 -->
-        <div class="bg-surface-container-low border border-secondary/15 p-8 flex flex-col gap-6 shadow-sm hover:shadow-lg hover:border-secondary/35 hover:-translate-y-1 transition-all duration-300 relative group overflow-hidden">
-            <div class="absolute -right-4 -bottom-10 text-9xl font-headline font-black text-secondary/5 group-hover:text-secondary/10 group-hover:scale-110 transition-all duration-500 pointer-events-none select-none">04</div>
-            <div class="w-12 h-12 rounded-full bg-primary border border-secondary/30 flex items-center justify-center text-secondary font-bold text-lg z-10">
-                04
-            </div>
-            <div class="z-10">
-                <h3 class="text-xl font-bold text-primary mb-3 font-body">Segurança e previsibilidade</h3>
-                <p class="text-on-surface-variant text-sm leading-relaxed">
-                    Você sabe exatamente como será seu plano de cuidados, com a tranquilidade de quem está em boas mãos.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- Exclusive Benefits Section -->
-<section class="py-section-gap bg-surface-container-low overflow-hidden" id="clube">
-<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-<div class="text-center mb-12 md:mb-24 max-w-3xl mx-auto">
-<span class="text-[11px] font-bold text-secondary uppercase letter-spacing-extra block mb-2 md:mb-6">MEMBROS DO CLUBE</span>
-<h2 class="text-4xl md:text-6xl text-primary mb-4 md:mb-10 leading-tight">Benefícios Exclusivos</h2>
-<p class="headline-font text-xl text-on-surface-variant italic font-light">
-                    <span class="hidden md:inline">Além de fazer parte do Clube do Botox, você recebe cuidados complementares desenvolvidos para potencializar seus resultados.</span>
-                    <span class="md:hidden">Cuidados complementares que potencializam seus resultados.</span>
-                </p>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-<!-- Bonus 1 -->
-<div class="bg-surface border border-secondary/10 flex flex-col overflow-hidden shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] group">
-<div class="h-52 md:h-80 bg-surface-container flex items-center justify-center relative overflow-hidden bonus-image-mobile">
-<img alt="Estética Regenerativa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]" src="PHOTO-2026-06-15-15-42-48 2.jpg"/>
-<div class="absolute inset-0 bg-primary/5"></div>
-</div>
-<div class="p-8 md:p-16 bonus-card-mobile">
-<div class="flex items-center gap-4 mb-8">
-<span class="material-symbols-outlined text-secondary text-3xl">flare</span>
-<span class="text-[10px] font-bold text-secondary uppercase letter-spacing-widest">BÔNUS EXCLUSIVO 01</span>
-</div>
-<h3 class="text-3xl text-primary mb-6">Sessões de Estética Regenerativa</h3>
-<p class="text-on-surface-variant leading-relaxed">
-                        <span class="hidden md:inline">Protocolos voltados para estimular a qualidade da pele, promovendo mais viço, luminosidade e aspecto saudável. Uma pele bonita precisa de estímulos constantes para manter sua vitalidade natural.</span>
-                        <span class="md:hidden">Protocolos que estimulam viço, luminosidade e vitalidade da pele.</span>
-                     </p>
-</div>
-</div>
-<!-- Bonus 2 -->
-<div class="bg-surface border border-secondary/10 flex flex-col overflow-hidden shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] group">
-<div class="h-52 md:h-80 bg-surface-container flex items-center justify-center relative overflow-hidden bonus-image-mobile">
-<img alt="Home Care Exclusivo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]" src="PHOTO-2026-06-15-15-42-47 2.jpg"/>
-<div class="absolute inset-0 bg-primary/5"></div>
-</div>
-<div class="p-8 md:p-16 bonus-card-mobile">
-<div class="flex items-center gap-4 mb-8">
-<span class="material-symbols-outlined text-secondary text-3xl">verified</span>
-<span class="text-[10px] font-bold text-secondary uppercase letter-spacing-widest">BÔNUS EXCLUSIVO 02</span>
-</div>
-<h3 class="text-3xl text-primary mb-6">Home Care Exclusivo Assinado</h3>
-<p class="text-on-surface-variant leading-relaxed">
-                        <span class="hidden md:inline">Um protocolo domiciliar cuidadosamente selecionado pela Dra. Renata Bayma para complementar seus resultados e manter sua pele cuidada todos os dias. O cuidado em casa é o pilar da durabilidade.</span>
-                        <span class="md:hidden">Protocolo domiciliar selecionado pela Dra. Renata para manter resultados diariamente.</span>
-                     </p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Resultados Section (Antes & Depois) -->
-<section class="py-section-gap bg-surface-container-low" id="resultados">
-    <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div class="text-center mb-12 md:mb-24 max-w-3xl mx-auto">
-            <span class="text-[11px] font-bold text-secondary uppercase letter-spacing-extra block mb-2 md:mb-6">PROVA CLÍNICA</span>
-            <h2 class="text-3xl md:text-6xl text-primary mb-4 md:mb-10 leading-tight mobile-heading whitespace-nowrap">Resultados que Falam por Si</h2>
-            <p class="headline-font text-xl text-on-surface-variant italic font-light">
-                Resultados naturais que preservam sua identidade.
-            </p>
-        </div>
-
-        <!-- Gallery Grid -->
-        <!-- Mobile Carousel / Desktop Grid -->
-        <div class="results-carousel-wrapper">
-        <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 lg:gap-10 gallery-grid-mobile results-carousel-track">
-            <!-- Result 1 - Pés de Galinha -->
-            <div class="bg-surface border border-secondary/10 flex flex-col h-full overflow-hidden shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] group result-card hover:shadow-[0_20px_60px_-10px_rgba(0,0,0,0.12)] hover:border-secondary/30 hover:-translate-y-1 transition-all duration-500">
-                <div class="aspect-[4/5] overflow-hidden relative cursor-zoom-in result-image-container" data-title="Pés de Galinha" data-desc="Suavização das linhas laterais dos olhos com naturalidade preservada." data-img="resultado_final_1.jpg">
-                    <img alt="Antes e Depois - Pés de Galinha" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-[2s]" src="resultado_final_1.jpg"/>
-                    <span class="absolute top-4 left-4 bg-primary/90 text-on-primary text-[9px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
-                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
-                    </div>
+            <form id="lead-form" onsubmit="submitLeadForm(event)" class="bg-surface-container border border-secondary/15 p-5 md:p-8 rounded-sm shadow-md flex flex-col gap-4 md:gap-6">
+                <div class="flex flex-col gap-2">
+                    <label for="lead-name" class="text-[10px] font-bold text-primary uppercase letter-spacing-widest">Nome Completo</label>
+                    <input type="text" id="lead-name" required placeholder="Ex: Maria Carolina Silva" class="w-full px-4 py-3.5 bg-white border border-secondary/20 focus:border-secondary focus:ring-1 focus:ring-secondary text-sm text-primary rounded-sm placeholder:text-on-surface-variant/35 outline-none font-body transition-all">
                 </div>
-                <div class="p-5 md:p-6 border-t border-secondary/5">
-                    <h3 class="text-xl lg:text-xl font-medium text-primary mb-2 leading-snug">Pés de Galinha</h3>
-                    <p class="text-on-surface-variant text-sm leading-relaxed">
-                        Suavização das linhas laterais dos olhos com naturalidade preservada.
-                    </p>
+                
+                <div class="flex flex-col gap-2">
+                    <label for="lead-phone" class="text-[10px] font-bold text-primary uppercase letter-spacing-widest">WhatsApp / Telefone</label>
+                    <input type="tel" id="lead-phone" required placeholder="Ex: (81) 98765-4321" class="w-full px-4 py-3.5 bg-white border border-secondary/20 focus:border-secondary focus:ring-1 focus:ring-secondary text-sm text-primary rounded-sm placeholder:text-on-surface-variant/35 outline-none font-body transition-all" oninput="maskPhone(this)">
                 </div>
-            </div>
-
-            <!-- Result 2 - Rugas Glabelares -->
-            <div class="bg-surface border border-secondary/10 flex flex-col h-full overflow-hidden shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] group result-card hover:shadow-[0_20px_60px_-10px_rgba(0,0,0,0.12)] hover:border-secondary/30 hover:-translate-y-1 transition-all duration-500">
-                <div class="aspect-[4/5] overflow-hidden relative cursor-zoom-in result-image-container" data-title="Rugas Glabelares" data-desc="Elimina o aspecto de cansaço entre as sobrancelhas." data-img="resultado_final_2.jpg">
-                    <img alt="Antes e Depois - Rugas Glabelares" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-[2s]" src="resultado_final_2.jpg"/>
-                    <span class="absolute top-4 left-4 bg-primary/90 text-on-primary text-[9px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
-                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
-                    </div>
-                </div>
-                <div class="p-5 md:p-6 border-t border-secondary/5">
-                    <h3 class="text-xl lg:text-xl font-medium text-primary mb-2 leading-snug">Rugas Glabelares</h3>
-                    <p class="text-on-surface-variant text-sm leading-relaxed">
-                        Elimina o aspecto de cansaço entre as sobrancelhas.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Result 4 - Linhas da Testa -->
-            <div class="bg-surface border border-secondary/10 flex flex-col h-full overflow-hidden shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] group result-card hover:shadow-[0_20px_60px_-10px_rgba(0,0,0,0.12)] hover:border-secondary/30 hover:-translate-y-1 transition-all duration-500">
-                <div class="aspect-[4/5] overflow-hidden relative cursor-zoom-in result-image-container" data-title="Linhas da Testa" data-desc="Suavização sem efeito congelado. Expressão natural mantida." data-img="resultado_final_4.jpg">
-                    <img alt="Antes e Depois - Linhas da Testa" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-[2s]" src="resultado_final_4.jpg"/>
-                    <span class="absolute top-4 left-4 bg-primary/90 text-on-primary text-[9px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">CASO CLÍNICO</span>
-                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
-                    </div>
-                </div>
-                <div class="p-5 md:p-6 border-t border-secondary/5">
-                    <h3 class="text-xl lg:text-xl font-medium text-primary mb-2 leading-snug">Linhas da Testa</h3>
-                    <p class="text-on-surface-variant text-sm leading-relaxed">
-                        Suavização sem efeito congelado. Expressão natural mantida.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Result 6 - Rejuvenescimento Facial -->
-            <div class="bg-surface border border-secondary/10 flex flex-col h-full overflow-hidden shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] group result-card hover:shadow-[0_20px_60px_-10px_rgba(0,0,0,0.12)] hover:border-secondary/30 hover:-translate-y-1 transition-all duration-500">
-                <div class="aspect-[4/5] overflow-hidden relative cursor-zoom-in result-image-container bg-[#241812]" data-title="Rejuvenescimento Facial" data-desc="Face e pescoço com aparência natural e harmônica." data-img="resultado_final_6.jpg">
-                    <!-- Blurred background image to fill the card height -->
-                    <img alt="" class="absolute inset-0 w-full h-full object-cover blur-md opacity-40 scale-110 pointer-events-none" src="resultado_final_6.jpg"/>
-                    <!-- Contained sharp image showing the entire before/after split screen without zoom/crop -->
-                    <img alt="Antes e Depois - Rejuvenescimento Facial" class="absolute inset-0 w-full h-full object-contain z-10 group-hover:scale-105 transition-transform duration-[2s]" src="resultado_final_6.jpg"/>
-                    <span class="absolute top-4 left-4 bg-primary/90 text-on-primary text-[9px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm z-20">CASO CLÍNICO</span>
-                    <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                        <span class="material-symbols-outlined text-white text-3xl">zoom_in</span>
-                    </div>
-                </div>
-                <div class="p-5 md:p-6 border-t border-secondary/5">
-                    <h3 class="text-xl lg:text-xl font-medium text-primary mb-2 leading-snug">Rejuvenescimento Facial</h3>
-                    <p class="text-on-surface-variant text-sm leading-relaxed">
-                        Face e pescoço com aparência natural e harmônica.
-                    </p>
-                </div>
-            </div>
+                
+                <button type="submit" class="w-full bg-primary text-on-primary hover:bg-secondary text-[11px] font-bold py-5 letter-spacing-widest transition-all uppercase rounded-sm shadow-md active:scale-95 mt-2">
+                    REVELAR PLANOS E PREÇOS DO CLUBE
+                </button>
+            </form>
         </div>
-        <!-- Carousel Dots -->
-        <div class="carousel-dots" id="results-dots">
-            <span class="carousel-dot active" data-index="0"></span>
-            <span class="carousel-dot" data-index="1"></span>
-            <span class="carousel-dot" data-index="2"></span>
-            <span class="carousel-dot" data-index="3"></span>
-        </div>
-        </div>
-    </div>
-</section>
+    </section>
 
-<!-- Testimonial Section -->
-<section class="py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="depoimentos">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-0 items-center">
-<div class="lg:col-span-5 z-10">
-<span class="text-[11px] font-bold text-secondary uppercase letter-spacing-extra block mb-3 md:mb-8">FILOSOFIA DE CUIDADO</span>
-<h2 class="text-3xl md:text-6xl text-primary mb-4 md:mb-12 leading-tight mobile-heading">Por que os pacientes amam o Clube?</h2>
-<div class="relative py-8 px-6 md:py-12 md:px-16 bg-white shadow-2xl border-l-[6px] border-secondary mb-8 md:mb-12 testimonial-quote">
-<span class="material-symbols-outlined text-secondary/30 text-7xl absolute top-4 left-4">format_quote</span>
-<p class="headline-font text-lg md:text-3xl italic text-primary leading-relaxed relative z-10">
-                    "Porque não se trata apenas de manter o Botox. Trata-se de manter a melhor versão de si mesma todos os dias."
-                </p>
-<div class="mt-8 flex items-center gap-4">
-<div class="h-px w-8 bg-secondary"></div>
-<span class="text-[10px] font-bold uppercase letter-spacing-widest text-on-surface-variant">PACIENTE MEMBRO</span>
 </div>
-</div>
-<p class="text-base md:text-lg text-on-surface-variant leading-relaxed max-w-md lg:max-w-[340px]">
-                Com planejamento. Com acompanhamento. Com a tranquilidade de saber que sua pele estará sendo cuidada o ano todo por quem entende do assunto.
-             </p>
-</div>
-<div class="lg:col-span-7 relative flex justify-end">
-<div class="w-full lg:w-11/12 aspect-[4/5] overflow-hidden shadow-2xl">
-<img alt="Portrait of elegant skin" class="w-full h-full object-cover brightness-95 contrast-105" src="resultado_final_7.jpg"/>
-</div>
-<div class="absolute bottom-8 -left-12 bg-primary p-10 text-on-primary max-w-[240px] hidden lg:block shadow-2xl z-20">
-<h4 class="headline-font text-xl italic mb-4">Resultados que transcendem o espelho, refletindo na confiança.</h4>
-<div class="h-px w-10 bg-secondary mb-0"></div>
-</div>
-</div>
-</div>
-</section>
 
 <!-- Plans Section -->
-<section class="py-section-gap bg-surface-container" id="planos">
-    <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div class="text-center mb-12 md:mb-24 max-w-3xl mx-auto">
+<section class="hidden pt-28 pb-16 md:py-section-gap bg-surface-container" id="planos">
+    <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto animate-fade-in">
+        <div class="text-center mb-10 md:mb-24 max-w-3xl mx-auto">
             <span class="text-[11px] font-bold text-secondary uppercase letter-spacing-extra block mb-2 md:mb-6">OPÇÕES DE ASSINATURA</span>
-            <h2 class="text-3xl md:text-6xl text-primary mb-3 md:mb-10 leading-tight mobile-heading">Oferta Especial de Lançamento!</h2>
-            <p class="headline-font text-xl text-on-surface-variant italic font-light">
-                Escolha o plano ideal para seus objetivos.
+            <h2 class="text-2xl md:text-6xl text-primary mb-3 md:mb-10 leading-tight mobile-heading">Sua Assinatura Clube do Botox</h2>
+            <p class="headline-font text-base md:text-xl text-on-surface-variant italic font-light">
+                Escolha o plano ideal para seus objetivos. O plano recomendado para você está destacado abaixo.
             </p>
         </div>
 
         <!-- Plans Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            <!-- Plan 1 -->
-            <div class="bg-surface border border-secondary/20 p-8 md:p-12 flex flex-col justify-between shadow-lg relative group plan-card-mobile hover:shadow-xl transition-all duration-300">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 max-w-6xl mx-auto">
+            <!-- Plan 1: Terço Superior Completo (2 Aplicações Anuais) -->
+            <div id="plan-card-tsc-2" class="bg-surface border border-secondary/20 p-8 md:p-12 flex flex-col justify-between shadow-lg relative group plan-card-mobile hover:shadow-xl transition-all duration-300 rounded-sm">
+                <div class="recommended-badge hidden absolute -top-4 right-10 bg-secondary text-on-primary text-[9px] font-bold px-6 py-2 letter-spacing-widest uppercase">
+                    RECOMENDADO PARA VOCÊ
+                </div>
                 <div>
                     <!-- Header -->
                     <div class="flex items-center gap-4 mb-4">
@@ -867,15 +818,15 @@
                     <div class="flex flex-col gap-4 mb-8">
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">2 sessões planejadas ao longo do ano</span>
+                            <span class="text-on-surface-variant text-sm font-body">2 sessões planejadas ao longo do ano</span>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">1 sessão de Estética Regenerativa (Bônus)</span>
+                            <span class="text-on-surface-variant text-sm font-body">1 sessão de Estética Regenerativa (Bônus)</span>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">Home Care Exclusivo Assinado (Bônus)</span>
+                            <span class="text-on-surface-variant text-sm font-body">Home Care Exclusivo Assinado (Bônus)</span>
                         </div>
                     </div>
                 </div>
@@ -888,12 +839,12 @@
                         <span class="text-lg text-on-surface-variant/70 line-through block mb-2">R$ 2.800</span>
                         <span class="text-xs text-secondary font-bold uppercase letter-spacing-widest block mb-1">Preço Clube do Botox</span>
                         <div class="flex items-baseline gap-2">
-                            <span class="text-xs font-bold text-primary">12x de</span>
+                            <span class="text-xs font-bold text-primary font-body">12x de</span>
                             <span class="headline-font text-5xl text-primary font-bold">R$ 182,50</span>
                         </div>
                     </div>
                     
-                    <a class="block w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase mb-4" href="https://wa.me/5581981803520?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20minha%20consulta%20para%20o%20Clube%20do%20Botox.%20Tenho%20interesse%20no%20plano%3A%20Ter%C3%A7o%20Superior%20Completo%20%282%20Aplica%C3%A7%C3%B5es%20Anuais%29%20-%20Valor%3A%2012x%20de%20R%24%20182%2C50." target="_blank" rel="noopener noreferrer">
+                    <a id="plan-btn-tsc-2" class="plan-cta-btn block w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase mb-4" href="#" target="_blank" rel="noopener noreferrer">
                         AGENDE SUA CONSULTA
                     </a>
                     
@@ -904,8 +855,11 @@
                 </div>
             </div>
 
-            <!-- Plan 2 -->
-            <div class="bg-surface border border-secondary/20 p-8 md:p-12 flex flex-col justify-between shadow-lg relative group plan-card-mobile hover:shadow-xl transition-all duration-300">
+            <!-- Plan 2: Terço Superior Completo (3 Aplicações Anuais) -->
+            <div id="plan-card-tsc-3" class="bg-surface border border-secondary/20 p-8 md:p-12 flex flex-col justify-between shadow-lg relative group plan-card-mobile hover:shadow-xl transition-all duration-300 rounded-sm">
+                <div class="recommended-badge hidden absolute -top-4 right-10 bg-secondary text-on-primary text-[9px] font-bold px-6 py-2 letter-spacing-widest uppercase">
+                    RECOMENDADO PARA VOCÊ
+                </div>
                 <div>
                     <!-- Header -->
                     <div class="flex items-center gap-4 mb-4">
@@ -921,15 +875,15 @@
                     <div class="flex flex-col gap-4 mb-8">
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">3 sessões planejadas ao longo do ano</span>
+                            <span class="text-on-surface-variant text-sm font-body">3 sessões planejadas ao longo do ano</span>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">2 sessões de Estética Regenerativa (Bônus)</span>
+                            <span class="text-on-surface-variant text-sm font-body">2 sessões de Estética Regenerativa (Bônus)</span>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">Home Care Exclusivo Assinado (Bônus)</span>
+                            <span class="text-on-surface-variant text-sm font-body">Home Care Exclusivo Assinado (Bônus)</span>
                         </div>
                     </div>
                 </div>
@@ -942,12 +896,12 @@
                         <span class="text-lg text-on-surface-variant/70 line-through block mb-2">R$ 4.200</span>
                         <span class="text-xs text-secondary font-bold uppercase letter-spacing-widest block mb-1">Preço Clube do Botox</span>
                         <div class="flex items-baseline gap-2">
-                            <span class="text-xs font-bold text-primary">12x de</span>
+                            <span class="text-xs font-bold text-primary font-body">12x de</span>
                             <span class="headline-font text-5xl text-primary font-bold">R$ 275,00</span>
                         </div>
                     </div>
                     
-                    <a class="block w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase mb-4" href="https://wa.me/5581981803520?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20minha%20consulta%20para%20o%20Clube%20do%20Botox.%20Tenho%20interesse%20no%20plano%3A%20Ter%C3%A7o%20Superior%20Completo%20%283%20Aplica%C3%A7%C3%B5es%20Anuais%29%20-%20Valor%3A%2012x%20de%20R%24%20275%2C00." target="_blank" rel="noopener noreferrer">
+                    <a id="plan-btn-tsc-3" class="plan-cta-btn block w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase mb-4" href="#" target="_blank" rel="noopener noreferrer">
                         AGENDE SUA CONSULTA
                     </a>
                     
@@ -958,8 +912,11 @@
                 </div>
             </div>
 
-            <!-- Plan 3 -->
-            <div class="bg-surface border border-secondary/20 p-8 md:p-12 flex flex-col justify-between shadow-lg relative group plan-card-mobile hover:shadow-xl transition-all duration-300">
+            <!-- Plan 3: Full Face + Platisma (2 Sessões de Botox) -->
+            <div id="plan-card-ffp-2" class="bg-surface border border-secondary/20 p-8 md:p-12 flex flex-col justify-between shadow-lg relative group plan-card-mobile hover:shadow-xl transition-all duration-300 rounded-sm">
+                <div class="recommended-badge hidden absolute -top-4 right-10 bg-secondary text-on-primary text-[9px] font-bold px-6 py-2 letter-spacing-widest uppercase">
+                    RECOMENDADO PARA VOCÊ
+                </div>
                 <div>
                     <!-- Header -->
                     <div class="flex items-center gap-4 mb-4">
@@ -975,15 +932,15 @@
                     <div class="flex flex-col gap-4 mb-8">
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">2 sessões de Botox full face e pescoço</span>
+                            <span class="text-on-surface-variant text-sm font-body">2 sessões de Botox full face e pescoço</span>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">1 sessão de Estética Regenerativa (Bônus)</span>
+                            <span class="text-on-surface-variant text-sm font-body">1 sessão de Estética Regenerativa (Bônus)</span>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">Home Care Exclusivo Assinado (Bônus)</span>
+                            <span class="text-on-surface-variant text-sm font-body">Home Care Exclusivo Assinado (Bônus)</span>
                         </div>
                     </div>
                 </div>
@@ -996,12 +953,12 @@
                         <span class="text-lg text-on-surface-variant/70 line-through block mb-2">R$ 4.450</span>
                         <span class="text-xs text-secondary font-bold uppercase letter-spacing-widest block mb-1">Preço Clube do Botox</span>
                         <div class="flex items-baseline gap-2">
-                            <span class="text-xs font-bold text-primary">12x de</span>
+                            <span class="text-xs font-bold text-primary font-body">12x de</span>
                             <span class="headline-font text-5xl text-primary font-bold">R$ 329,00</span>
                         </div>
                     </div>
                     
-                    <a class="block w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase mb-4" href="https://wa.me/5581981803520?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20minha%20consulta%20para%20o%20Clube%20do%20Botox.%20Tenho%20interesse%20no%20plano%3A%20Full%20Face%20%2B%20Platisma%20%282%20Sess%C3%B5es%20de%20Botox%29%20-%20Valor%3A%2012x%20de%20R%24%20329%2C00." target="_blank" rel="noopener noreferrer">
+                    <a id="plan-btn-ffp-2" class="plan-cta-btn block w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase mb-4" href="#" target="_blank" rel="noopener noreferrer">
                         AGENDE SUA CONSULTA
                     </a>
                     
@@ -1012,13 +969,15 @@
                 </div>
             </div>
 
-            <!-- Plan 4 -->
-            <div class="bg-surface border border-secondary/20 p-8 md:p-12 flex flex-col justify-between shadow-lg relative group plan-card-mobile hover:shadow-xl transition-all duration-300">
-                <!-- Recommended badge -->
-                <div class="absolute -top-4 right-10 bg-secondary text-on-primary text-[9px] font-bold px-6 py-2 letter-spacing-widest uppercase">
+            <!-- Plan 4: Full Face + Platisma (3 Sessões de Botox) -->
+            <div id="plan-card-ffp-3" class="bg-surface border border-secondary/20 p-8 md:p-12 flex flex-col justify-between shadow-lg relative group plan-card-mobile hover:shadow-xl transition-all duration-300 rounded-sm">
+                <!-- Standard recommended badge -->
+                <div id="recommended-badge-default" class="absolute -top-4 right-10 bg-secondary text-on-primary text-[9px] font-bold px-6 py-2 letter-spacing-widest uppercase">
                     RECOMENDADO
                 </div>
-
+                <div class="recommended-badge hidden absolute -top-4 right-10 bg-secondary text-on-primary text-[9px] font-bold px-6 py-2 letter-spacing-widest uppercase">
+                    RECOMENDADO PARA VOCÊ
+                </div>
                 <div>
                     <!-- Header -->
                     <div class="flex items-center gap-4 mb-4">
@@ -1034,15 +993,15 @@
                     <div class="flex flex-col gap-4 mb-8">
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">3 sessões de Botox full face e pescoço</span>
+                            <span class="text-on-surface-variant text-sm font-body">3 sessões de Botox full face e pescoço</span>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">2 sessões de Estética Regenerativa (Bônus)</span>
+                            <span class="text-on-surface-variant text-sm font-body">2 sessões de Estética Regenerativa (Bônus)</span>
                         </div>
                         <div class="flex items-start gap-3">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check</span>
-                            <span class="text-on-surface-variant text-sm">Home Care Exclusivo Assinado (Bônus)</span>
+                            <span class="text-on-surface-variant text-sm font-body">Home Care Exclusivo Assinado (Bônus)</span>
                         </div>
                     </div>
                 </div>
@@ -1055,12 +1014,12 @@
                         <span class="text-lg text-on-surface-variant/70 line-through block mb-2">R$ 6.870</span>
                         <span class="text-xs text-secondary font-bold uppercase letter-spacing-widest block mb-1">Preço Clube do Botox</span>
                         <div class="flex items-baseline gap-2">
-                            <span class="text-xs font-bold text-primary">12x de</span>
+                            <span class="text-xs font-bold text-primary font-body">12x de</span>
                             <span class="headline-font text-5xl text-primary font-bold">R$ 497,00</span>
                         </div>
                     </div>
                     
-                    <a class="block w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase mb-4" href="https://wa.me/5581981803520?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20minha%20consulta%20para%20o%20Clube%20do%20Botox.%20Tenho%20interesse%20no%20plano%3A%20Full%20Face%20%2B%20Platisma%20%283%20Sess%C3%B5es%20de%20Botox%29%20-%20Valor%3A%2012x%20de%20R%24%20497%2C00." target="_blank" rel="noopener noreferrer">
+                    <a id="plan-btn-ffp-3" class="plan-cta-btn block w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase mb-4" href="#" target="_blank" rel="noopener noreferrer">
                         AGENDE SUA CONSULTA
                     </a>
                     
@@ -1079,23 +1038,26 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
         <!-- Left Side: CTA Card -->
         <div class="lg:col-span-5">
-            <div class="bg-surface-container-low border border-secondary/15 p-12 md:p-16 flex flex-col items-center text-center shadow-md">
-                <img alt="Dra. Renata Bayma Logo" class="h-12 mb-10 brightness-0" src="logo.png"/>
-                <h3 class="headline-font text-3xl text-primary font-medium mb-6">Agende Sua Consulta</h3>
-                <p class="text-on-surface-variant text-sm md:text-base leading-relaxed mb-10">
+            <div class="bg-surface-container-low border border-secondary/15 p-8 md:p-16 flex flex-col items-start text-left shadow-md">
+                <img alt="Dra. Renata Bayma Logo" class="h-10 mb-8 brightness-0" src="logo.png"/>
+                <h3 class="headline-font text-2xl md:text-3xl text-primary font-medium mb-4">Agende Sua Consulta</h3>
+                <p class="text-on-surface-variant text-sm md:text-base leading-relaxed mb-8">
                     <span class="hidden md:inline">Entre em contato conosco para saber mais sobre o Clube do Botox e agendar sua consulta inicial. Nossa equipe está pronta para responder todas as suas perguntas e ajudar você a escolher o plano que melhor atende às suas necessidades.</span>
                     <span class="md:hidden">Fale conosco e escolha o plano ideal para você.</span>
                 </p>
-                <a class="w-full bg-primary text-on-primary text-[11px] font-bold py-6 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase" href="https://wa.me/5581981803520?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20Clube%20do%20Botox%20e%20agendar%20minha%20consulta." target="_blank" rel="noopener noreferrer">
+                <a class="w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase rounded-sm block" href="https://wa.me/5581981803520?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20o%20Clube%20do%20Botox%20e%20agendar%20minha%20consulta." target="_blank" rel="noopener noreferrer">
                     AGENDE SUA CONSULTA
                 </a>
+                <button onclick="scrollToElement('#planos'); document.getElementById('planos').classList.remove('hidden');" class="w-full border border-primary/30 text-primary text-[11px] font-bold py-4 letter-spacing-widest text-center hover:bg-primary hover:text-on-primary transition-all uppercase rounded-sm mt-3">
+                    VER PLANOS
+                </button>
             </div>
         </div>
 
         <!-- Right Side: Accordion FAQ -->
         <div class="lg:col-span-7">
-            <span class="text-[11px] font-bold text-secondary uppercase letter-spacing-extra block mb-2 md:mb-6">DÚVIDAS FREQUENTES</span>
-            <h2 class="text-3xl md:text-5xl text-primary mb-5 md:mb-12 leading-tight">Perguntas Frequentes</h2>
+            <span class="text-[11px] font-bold text-secondary uppercase letter-spacing-extra block mb-2 md:mb-6 text-center lg:text-left">DÚVIDAS FREQUENTES</span>
+            <h2 class="text-3xl md:text-5xl text-primary mb-5 md:mb-12 leading-tight text-center lg:text-left">Perguntas Frequentes</h2>
 
             <div class="flex flex-col border-t border-secondary/20">
                 <!-- FAQ Item 1 -->
@@ -1167,34 +1129,6 @@
     </div>
 </section>
 
-<!-- Final CTA Section -->
-<section class="py-section-gap relative" id="cta-final">
-<div class="absolute inset-0 bg-surface-container -z-10"></div>
-<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-<div class="max-w-5xl mx-auto text-center border border-secondary/10 py-16 md:py-32 px-6 md:px-24 bg-surface shadow-[0_50px_100px_-20px_rgba(0,0,0,0.08)] relative overflow-hidden cta-mobile">
-<img alt="Logo" class="h-20 mx-auto mb-16 brightness-0 opacity-80" src="logo.png"/>
-<h2 class="text-3xl md:text-7xl text-primary mb-8 md:mb-10 leading-tight max-w-3xl mx-auto mobile-heading">Sua beleza merece continuidade.</h2>
-<p class="text-xl text-on-surface-variant mb-16 max-w-2xl mx-auto leading-relaxed">
-                <span class="hidden md:inline">Entre para o Clube do Botox Bayma e descubra como é viver um ano inteiro com mais prevenção, mais cuidado e mais confiança.</span>
-                <span class="md:hidden">Um ano inteiro de prevenção, cuidado e confiança.</span>
-             </p>
-
-<!-- Urgency Badge - Pulsating -->
-<div class="urgency-badge inline-flex items-center gap-3 px-8 py-4 rounded-full mb-10">
-    <span class="urgency-dot w-3 h-3 rounded-full flex-shrink-0"></span>
-    <span class="urgency-text text-[11px] md:text-[12px] font-black text-white uppercase letter-spacing-widest">⚡ ÚLTIMAS VAGAS DISPONÍVEIS — <span id="urgency-year">2026</span></span>
-</div>
-
-<a class="inline-block w-full sm:w-auto bg-primary text-on-primary text-[11px] md:text-[12px] font-bold px-10 md:px-16 py-6 md:py-8 letter-spacing-widest hover:bg-secondary transition-all shadow-2xl active:scale-95 uppercase text-center" href="https://wa.me/5581981803520?text=Ol%C3%A1%21%20Quero%20garantir%20minha%20vaga%20no%20Clube%20do%20Botox%20e%20agendar%20minha%20consulta." target="_blank" rel="noopener noreferrer">
-                QUERO GARANTIR MINHA VAGA
-             </a>
-<div class="mt-12 flex items-center justify-center gap-4">
-<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-<span class="text-[10px] font-bold text-on-surface-variant uppercase letter-spacing-widest">VAGAS EXCLUSIVAS DISPONÍVEIS PARA ESTE MÊS</span>
-</div>
-</div>
-</div>
-</section>
 <!-- Footer -->
 <footer class="bg-surface py-32 px-margin-mobile md:px-margin-desktop border-t border-secondary/10">
 <div class="max-w-container-max mx-auto">
@@ -1274,7 +1208,7 @@
         });
     });
 
-    // Fade-in animation on scroll
+    // Fade-in animation on scroll (Only targets non-funnel sections to avoid rendering issues)
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
@@ -1289,7 +1223,7 @@
         });
     }, observerOptions);
 
-    document.querySelectorAll('section, .group').forEach(el => {
+    document.querySelectorAll('section:not([id^="step-"]):not(#planos), .group').forEach(el => {
         if (!el.classList.contains('min-h-screen')) {
             el.classList.add('opacity-0');
             observer.observe(el);
@@ -1333,135 +1267,659 @@
         }
     });
 
-    // Results Carousel - Mobile Only
-    (function() {
-        const track = document.querySelector('.results-carousel-track');
-        const dots = document.querySelectorAll('.carousel-dot');
-        if (!track || dots.length === 0) return;
-
-        function updateDots() {
-            if (window.innerWidth > 768) return;
-            const cards = track.querySelectorAll('.result-card');
-            const scrollLeft = track.scrollLeft;
-            const trackWidth = track.offsetWidth;
-            let closestIndex = 0;
-            let closestDist = Infinity;
-
-            cards.forEach((card, i) => {
-                const cardCenter = card.offsetLeft + card.offsetWidth / 2 - track.offsetLeft;
-                const viewCenter = scrollLeft + trackWidth / 2;
-                const dist = Math.abs(cardCenter - viewCenter);
-                if (dist < closestDist) {
-                    closestDist = dist;
-                    closestIndex = i;
-                }
-            });
-
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === closestIndex);
-            });
-        }
-
-        track.addEventListener('scroll', updateDots, { passive: true });
-
-        dots.forEach(dot => {
-            dot.addEventListener('click', () => {
-                const index = parseInt(dot.dataset.index);
-                const cards = track.querySelectorAll('.result-card');
-                if (cards[index]) {
-                    cards[index].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                }
-            });
-        });
-
-        // Initial state
-        setTimeout(updateDots, 300);
-    })();
-
     // Dynamic current year logic
     try {
         const currentYear = new Date().getFullYear();
         document.getElementById('current-year').textContent = currentYear;
-        document.getElementById('urgency-year').textContent = currentYear;
     } catch (e) {
         console.error("Dynamic year script error:", e);
     }
 
-    // Lightbox Modal Logic
-    (function() {
-        const modal = document.getElementById('results-modal');
-        const modalContent = document.getElementById('modal-content');
-        const modalClose = document.getElementById('modal-close');
-        const modalImg = document.getElementById('modal-img');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDesc = document.getElementById('modal-desc');
-        const containers = document.querySelectorAll('.result-image-container');
+    let currentQuizStep = 1;
+    const totalQuizSteps = 4;
+    let leadUnlocked = false;
+    let recommendedPlanId = '';
+    let recommendedPlanName = '';
+    let highlightRecommended = true;
+    let directRedirectToWhatsapp = false;
+    let leadData = {
+        name: '',
+        phone: ''
+    };
 
-        if (!modal || containers.length === 0) return;
+    // Metadata mapping user complaints to real clinical results shown inside the quiz
+    const queixaMeta = {
+        testa: {
+            title: "Linhas da Testa Suavizadas",
+            desc: "Redução das rugas frontais horizontais com total preservação da expressão natural.",
+            img: "resultado_final_4.jpg"
+        },
+        glabela: {
+            title: "Rugas Glabelares Suavizadas",
+            desc: "Tratamento das marcas de expressão bravas/tensas entre as sobrancelhas.",
+            img: "resultado_final_2.jpg"
+        },
+        olhos: {
+            title: "Rugas Perioculares (Pés de Galinha)",
+            desc: "Minimização de rugas nas laterais dos olhos, mantendo a naturalidade ao sorrir.",
+            img: "resultado_final_1.jpg"
+        },
+        pescoco: {
+            title: "Efeito Nefertiti no Platisma",
+            desc: "Melhora da flacidez no contorno mandibular e nas bandas verticais do pescoço.",
+            img: "resultado_final_6.jpg"
+        }
+    };
 
-        function openModal(e) {
-            const container = e.currentTarget;
-            const imgUrl = container.dataset.img;
-            const title = container.dataset.title;
-            const desc = container.dataset.desc;
+    // Before/After Slides Database
+    let currentSlide = 0;
+    const slidesData = [
+        {
+            img: "resultado_final_4.jpg",
+            title: "Linhas da Testa Suavizadas",
+            desc: "Redução das rugas frontais horizontais com total preservação da expressão e brilho natural da pele."
+        },
+        {
+            img: "resultado_final_2.jpg",
+            title: "Rugas Glabelares Suavizadas",
+            desc: "Tratamento das marcas de expressão tensas entre as sobrancelhas, eliminando o aspecto de 'bravo'."
+        },
+        {
+            img: "resultado_final_1.jpg",
+            title: "Rugas ao Redor dos Olhos",
+            desc: "Minimização dos pés de galinha nas laterais dos olhos, mantendo o movimento natural do sorriso."
+        },
+        {
+            img: "resultado_final_6.jpg",
+            title: "Efeito Nefertiti no Platisma",
+            desc: "Melhora da flacidez no contorno mandibular e atenuação das bandas musculares verticais do pescoço."
+        },
+        {
+            img: "resultado_final_7.jpg",
+            title: "Resultados Harmônicos",
+            desc: "Acompanhamento anual que cuida da musculatura de forma constante, prevenindo rugas profundas."
+        },
+        {
+            img: "resultado_final_8.jpg",
+            title: "Prevenção Integrada",
+            desc: "Estímulo de colágeno e hidratação associados nas manutenções para maximizar a firmeza facial."
+        },
+        {
+            img: "resultado_final_9.jpg",
+            title: "Acompanhamento Dra. Renata",
+            desc: "Consultas regulares programadas e home care assinado para manter sua pele jovem o ano inteiro."
+        }
+    ];
 
-            modalImg.src = imgUrl;
-            modalTitle.textContent = title;
-            modalDesc.textContent = desc;
+    function startDiagnostic() {
+        // First open carousel to showcase supercasos
+        openCarouselModal(0);
+        
+        // Prepare quiz in background
+        document.getElementById('step-hero').classList.add('hidden');
+        document.getElementById('step-quiz').classList.remove('hidden');
+        currentQuizStep = 1;
+        showQuizStep(currentQuizStep);
+    }
 
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
-                modalContent.classList.remove('scale-95');
-                modalContent.classList.add('scale-100');
-            }, 50);
-            document.body.classList.add('overflow-hidden');
+    function restartFunnel() {
+        // Reset state
+        currentQuizStep = 1;
+        leadUnlocked = false;
+        recommendedPlanId = '';
+        recommendedPlanName = '';
+        highlightRecommended = true;
+        directRedirectToWhatsapp = false;
+        
+        // Reset form inputs
+        document.getElementById('lead-form').reset();
+        document.querySelectorAll('input[name="queixas"]').forEach(cb => cb.checked = false);
+        document.querySelector('input[name="objetivo"][value="natural"]').checked = true;
+        document.querySelector('input[name="urgencia"][value="imediato"]').checked = true;
+        document.querySelector('input[name="frequencia"][value="nunca"]').checked = true;
+        
+        // Reset UI visibility
+        document.getElementById('step-hero').classList.remove('hidden');
+        document.getElementById('step-quiz').classList.add('hidden');
+        document.getElementById('step-result').classList.add('hidden');
+        document.getElementById('step-form').classList.add('hidden');
+        
+        const planosSection = document.getElementById('planos');
+        planosSection.classList.add('hidden');
+        
+        // Close modal
+        closeCarouselModal();
+        
+        // Reset card selections/styles
+        document.querySelectorAll('[id^="plan-card-"]').forEach(card => {
+            card.classList.remove('border-secondary', 'ring-2', 'ring-secondary', 'shadow-2xl', 'scale-102');
+            card.classList.add('border-secondary/20');
+            card.querySelector('.recommended-badge').classList.add('hidden');
+        });
+        const defaultBadge = document.getElementById('recommended-badge-default');
+        if (defaultBadge) defaultBadge.classList.remove('hidden');
+
+        scrollToElement('#diagnostic-funnel');
+    }
+
+    function scrollToFunnelOrPlans() {
+        if (leadUnlocked) {
+            scrollToElement('#planos');
+        } else {
+            scrollToElement('#diagnostic-funnel');
+            // If still in landing hero, initiate
+            if (!document.getElementById('step-hero').classList.contains('hidden')) {
+                startDiagnostic();
+            }
+        }
+    }
+
+    function updateQuizPreview(activeQueixa) {
+        // Find checked boxes
+        const checkedBoxes = Array.from(document.querySelectorAll('input[name="queixas"]:checked'));
+        
+        let targetQueixa = activeQueixa;
+        
+        // If the active choice was unchecked, fallback to the last checked box
+        if (activeQueixa && !document.querySelector(`input[name="queixas"][value="${activeQueixa}"]`).checked) {
+            targetQueixa = checkedBoxes.length > 0 ? checkedBoxes[checkedBoxes.length - 1].value : 'testa';
+        }
+        
+        // If nothing is checked, fallback to default (testa)
+        if (checkedBoxes.length === 0) {
+            targetQueixa = 'testa';
         }
 
-        function closeModal() {
-            modalContent.classList.remove('scale-100');
-            modalContent.classList.add('scale-95');
-            modal.classList.add('opacity-0', 'pointer-events-none');
+        const meta = queixaMeta[targetQueixa];
+        if (meta) {
+            // Update desktop panel
+            const previewImg = document.getElementById('quiz-preview-img');
+            const previewTitle = document.getElementById('quiz-preview-title');
+            const previewDesc = document.getElementById('quiz-preview-desc');
+            
+            previewImg.style.opacity = '0.3';
             setTimeout(() => {
-                modalImg.src = '';
-            }, 300);
-            document.body.classList.remove('overflow-hidden');
+                previewImg.src = meta.img;
+                previewTitle.textContent = meta.title;
+                previewDesc.textContent = meta.desc;
+                previewImg.style.opacity = '1';
+            }, 200);
+        }
+    }
+
+    function showQuizStep(step) {
+        // Hide all quiz containers
+        for (let i = 1; i <= totalQuizSteps; i++) {
+            document.getElementById(`quiz-q${i}`).classList.add('hidden');
+        }
+        // Show current step
+        document.getElementById(`quiz-q${step}`).classList.remove('hidden');
+        
+        // Update progress UI
+        document.getElementById('quiz-progress-num').textContent = step;
+        document.getElementById('quiz-progress-bar').style.width = `${(step / totalQuizSteps) * 100}%`;
+        
+        const titleEl = document.getElementById('quiz-step-title');
+        const prevBtn = document.getElementById('quiz-btn-prev');
+        const nextBtn = document.getElementById('quiz-btn-next');
+        
+        // Update Step Title text and dynamic previews in Step 2-4
+        if (step === 1) {
+            titleEl.textContent = "Áreas de Desconforto";
+            prevBtn.classList.add('hidden');
+            nextBtn.textContent = "Avançar";
+            updateQuizPreview();
+        } else {
+            prevBtn.classList.remove('hidden');
+            
+            if (step === 2) {
+                titleEl.textContent = "Objetivos do Tratamento";
+                nextBtn.textContent = "Avançar";
+                // Show standard clinical result as preview
+                setQuizRightPanel("resultado_final_7.jpg", "Resultados Harmônicos", "Acompanhamento que cuida da musculatura de forma constante e preventiva.");
+            } else if (step === 3) {
+                titleEl.textContent = "Urgência & Início";
+                nextBtn.textContent = "Avançar";
+                setQuizRightPanel("resultado_final_8.jpg", "Prevenção Integrada", "Estímulo de colágeno nas manutenções garante maior durabilidade.");
+            } else if (step === 4) {
+                titleEl.textContent = "Histórico de Cuidados";
+                nextBtn.textContent = "Finalizar Diagnóstico";
+                setQuizRightPanel("resultado_final_9.jpg", "Acompanhamento Dra. Renata Bayma", "Consultas regulares programadas e home care assinado para cuidar de você.");
+            }
+        }
+    }
+
+    function setQuizRightPanel(imgUrl, title, desc) {
+        // Desktop panel update
+        const previewImg = document.getElementById('quiz-preview-img');
+        const previewTitle = document.getElementById('quiz-preview-title');
+        const previewDesc = document.getElementById('quiz-preview-desc');
+        
+        previewImg.style.opacity = '0.3';
+        setTimeout(() => {
+            previewImg.src = imgUrl;
+            previewTitle.textContent = title;
+            previewDesc.textContent = desc;
+            previewImg.style.opacity = '1';
+        }, 200);
+    }
+
+    function nextQuizStep() {
+        if (currentQuizStep === 1) {
+            // Validation: Make sure at least one complaint is checked
+            const checkedBoxes = document.querySelectorAll('input[name="queixas"]:checked');
+            if (checkedBoxes.length === 0) {
+                alert("Por favor, selecione pelo menos uma área de queixa para continuarmos seu diagnóstico.");
+                return;
+            }
         }
 
-        containers.forEach(container => {
-            container.addEventListener('click', openModal);
+        if (currentQuizStep < totalQuizSteps) {
+            currentQuizStep++;
+            showQuizStep(currentQuizStep);
+            scrollToElement('#diagnostic-funnel');
+        } else {
+            // Finished Quiz
+            calculateRecommendation();
+            
+            closeCarouselModal();
+            
+            document.getElementById('step-quiz').classList.add('hidden');
+            document.getElementById('step-result').classList.remove('hidden');
+            scrollToElement('#diagnostic-funnel');
+        }
+    }
+
+    function prevQuizStep() {
+        if (currentQuizStep > 1) {
+            currentQuizStep--;
+            showQuizStep(currentQuizStep);
+            scrollToElement('#diagnostic-funnel');
+        }
+    }
+
+    function calculateRecommendation() {
+        const checkedQueixas = Array.from(document.querySelectorAll('input[name="queixas"]:checked')).map(cb => cb.value);
+        const selectedObjetivo = document.querySelector('input[name="objetivo"]:checked').value;
+        const selectedFrequencia = document.querySelector('input[name="frequencia"]:checked').value;
+        
+        // Recommendation logic
+        let planId = '';
+        let planName = '';
+        let explanation = '';
+        let period = '';
+        let translatedQueixas = [];
+
+        // Translate selected complaints for user-facing diagnosis
+        checkedQueixas.forEach(q => {
+            if (q === 'testa') translatedQueixas.push("Linhas na Testa");
+            if (q === 'glabela') translatedQueixas.push("Glabela (entre as sobrancelhas)");
+            if (q === 'olhos') translatedQueixas.push("Pés de Galinha");
+            if (q === 'pescoco') translatedQueixas.push("Pescoço (Platisma)");
         });
 
-        modalClose.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
+        const queixasText = translatedQueixas.join(', ').replace(/,([^,]*)$/, ' e$1'); // Format commas & "and"
+        
+        const isFullFace = checkedQueixas.includes('pescoco');
+        const isHighFrequency = selectedFrequencia === 'duas' || selectedObjetivo === 'completo';
+
+        if (isFullFace) {
+            if (isHighFrequency) {
+                planId = 'plan-card-ffp-3';
+                planName = "Full Face + Platisma (3 Sessões)";
+                explanation = "Como você tem queixas na região do pescoço e busca durabilidade estendida ou realiza manutenção frequente, o plano com 3 sessões anuais de Botox Full Face garante o controle muscular contínuo ao longo do ano.";
+                period = "4";
+            } else {
+                planId = 'plan-card-ffp-2';
+                planName = "Full Face + Platisma (2 Sessões)";
+                explanation = "Ideal para o tratamento integrado da face e pescoço com 2 aplicações anuais estrategicamente espaçadas. Excelente para manter o efeito preventivo e rejuvenescimento natural sem exageros.";
+                period = "6";
+            }
+        } else {
+            if (isHighFrequency) {
+                planId = 'plan-card-tsc-3';
+                planName = "Terço Superior Completo (3 Aplicações Anuais)";
+                explanation = "Recomendado devido a uma força muscular de expressão moderada/alta ou preferência por pele extremamente lisa. Três sessões anuais evitam o reaparecimento de linhas de expressão profundas.";
+                period = "4";
+            } else {
+                planId = 'plan-card-tsc-2';
+                planName = "Terço Superior Completo (2 Aplicações Anuais)";
+                explanation = "A escolha ideal para prevenção e suavidade. Duas aplicações programadas garantem que sua expressão se mantenha leve e descansada, sem os efeitos 'congelados' e com excelente custo-benefício.";
+                period = "6";
+            }
+        }
+
+        recommendedPlanId = planId;
+        recommendedPlanName = planName;
+
+        // Update Diagnosis elements
+        document.getElementById('diag-profile-name').textContent = planName;
+        document.getElementById('diag-queixas-summary').textContent = queixasText;
+        document.getElementById('diag-objetivo-summary').textContent = selectedObjetivo === 'natural' ? "natural e leve" : (selectedObjetivo === 'moderado' ? "moderado e descansado" : "liso e completo");
+        document.getElementById('diag-explanation').textContent = explanation;
+        document.getElementById('diag-period-summary').textContent = period;
+    }
+
+    function goToLeadForm(type) {
+        // highlightRecommended and directRedirectToWhatsapp are true only if they click 'Seguir Recomendação'
+        highlightRecommended = (type === 'recommended');
+        directRedirectToWhatsapp = (type === 'recommended');
+        
+        document.getElementById('step-result').classList.add('hidden');
+        document.getElementById('step-form').classList.remove('hidden');
+        scrollToElement('#diagnostic-funnel');
+    }
+
+    function maskPhone(input) {
+        let value = input.value.replace(/\D/g, '');
+        if (value.length > 11) value = value.slice(0, 11);
+        
+        let formatted = '';
+        if (value.length > 0) {
+            formatted = '(' + value.slice(0, 2);
+            if (value.length > 2) {
+                formatted += ') ' + value.slice(2, 7);
+                if (value.length > 7) {
+                    formatted += '-' + value.slice(7, 11);
+                }
+            }
+        }
+        input.value = formatted;
+    }
+
+    function submitLeadForm(e) {
+        e.preventDefault();
+        
+        const nameInput = document.getElementById('lead-name');
+        const phoneInput = document.getElementById('lead-phone');
+        
+        if (!nameInput.value.trim() || phoneInput.value.length < 14) {
+            alert("Por favor, preencha seu nome completo e um número de WhatsApp válido.");
+            return;
+        }
+
+        leadData.name = nameInput.value.trim();
+        leadData.phone = phoneInput.value;
+        leadUnlocked = true;
+
+        // Hide Lead Form
+        document.getElementById('step-form').classList.add('hidden');
+        
+        // Show plans section
+        revealPlans();
+
+        // Direct redirect to WhatsApp with the customized recommendation details
+        if (directRedirectToWhatsapp) {
+            const plansMeta = {
+                'plan-card-tsc-2': { name: "Terço Superior Completo (2 Aplicações Anuais)", price: "12x de R$ 182,50" },
+                'plan-card-tsc-3': { name: "Terço Superior Completo (3 Aplicações Anuais)", price: "12x de R$ 275,00" },
+                'plan-card-ffp-2': { name: "Full Face + Platisma (2 Sessões)", price: "12x de R$ 329,00" },
+                'plan-card-ffp-3': { name: "Full Face + Platisma (3 Sessões)", price: "12x de R$ 497,00" }
+            };
+            const meta = plansMeta[recommendedPlanId];
+            if (meta) {
+                const messageText = `Olá Dra. Renata! Realizei o meu diagnóstico estético do Clube do Botox e gostaria de agendar uma consulta.\n\n*Meus Dados:*\n• Nome: ${leadData.name}\n• Contato: ${leadData.phone}\n\n*Plano Escolhido:*\n• ${meta.name}\n• Valor: ${meta.price}\n\n_(Este foi o plano ideal sugerido pelo meu diagnóstico!)_`;
+                const whatsappUrl = `https://wa.me/5581981803520?text=${encodeURIComponent(messageText)}`;
+                
+                // Redirect directly to WhatsApp
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+    }
+
+    function revealPlans() {
+        const planosSection = document.getElementById('planos');
+        planosSection.classList.remove('hidden');
+        planosSection.classList.add('fade-in');
+
+        // Reset and apply default layout
+        document.querySelectorAll('[id^="plan-card-"]').forEach(card => {
+            card.classList.remove('border-secondary', 'ring-2', 'ring-secondary', 'shadow-2xl', 'scale-102');
+            card.classList.add('border-secondary/20');
+            card.querySelector('.recommended-badge').classList.add('hidden');
         });
-    })();
+        const defaultBadge = document.getElementById('recommended-badge-default');
+        if (defaultBadge) defaultBadge.classList.add('hidden');
+
+        // Highlight recommended plan ONLY if highlightRecommended is true
+        if (highlightRecommended) {
+            const recommendedCard = document.getElementById(recommendedPlanId);
+            if (recommendedCard) {
+                recommendedCard.classList.remove('border-secondary/20');
+                recommendedCard.classList.add('border-secondary', 'ring-2', 'ring-secondary', 'shadow-2xl', 'scale-102');
+                recommendedCard.querySelector('.recommended-badge').classList.remove('hidden');
+            }
+        }
+
+        // Configure plan WhatsApp buttons
+        initializePlanButtons();
+    }
+
+    function initializePlanButtons() {
+        const plansMeta = {
+            'plan-card-tsc-2': {
+                name: "Terço Superior Completo (2 Aplicações Anuais)",
+                price: "12x de R$ 182,50"
+            },
+            'plan-card-tsc-3': {
+                name: "Terço Superior Completo (3 Aplicações Anuais)",
+                price: "12x de R$ 275,00"
+            },
+            'plan-card-ffp-2': {
+                name: "Full Face + Platisma (2 Sessões)",
+                price: "12x de R$ 329,00"
+            },
+            'plan-card-ffp-3': {
+                name: "Full Face + Platisma (3 Sessões)",
+                price: "12x de R$ 497,00"
+            }
+        };
+
+        document.querySelectorAll('.plan-cta-btn').forEach(btn => {
+            const btnId = btn.id;
+            let cardId = '';
+            if (btnId === 'plan-btn-tsc-2') cardId = 'plan-card-tsc-2';
+            if (btnId === 'plan-btn-tsc-3') cardId = 'plan-card-tsc-3';
+            if (btnId === 'plan-btn-ffp-2') cardId = 'plan-card-ffp-2';
+            if (btnId === 'plan-btn-ffp-3') cardId = 'plan-card-ffp-3';
+
+            const meta = plansMeta[cardId];
+            if (meta) {
+                let messageText = `Olá Dra. Renata! Gostaria de agendar uma consulta para o Clube do Botox.\n\n*Plano Escolhido:*\n• ${meta.name}\n• Valor: ${meta.price}`;
+                
+                if (leadUnlocked && leadData.name) {
+                    messageText = `Olá Dra. Renata! Realizei o meu diagnóstico estético do Clube do Botox e gostaria de agendar uma consulta.\n\n*Meus Dados:*\n• Nome: ${leadData.name}\n• Contato: ${leadData.phone}\n\n*Plano Escolhido:*\n• ${meta.name}\n• Valor: ${meta.price}\n\n${cardId === recommendedPlanId && highlightRecommended ? '_(Este foi o plano ideal sugerido pelo meu diagnóstico!)_' : ''}`;
+                }
+                
+                btn.href = `https://wa.me/5581981803520?text=${encodeURIComponent(messageText)}`;
+            }
+        });
+
+        // Smooth scroll to plans
+        setTimeout(() => {
+            scrollToElement('#planos');
+        }, 100);
+    }
+
+    // Unified Carousel Modal Actions
+    function openCarouselModal(startIndex = 0) {
+        currentSlide = startIndex;
+        
+        // Initialize dots
+        const dotsContainer = document.getElementById('carousel-dots');
+        if (dotsContainer) {
+            dotsContainer.innerHTML = '';
+            slidesData.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${idx === currentSlide ? 'bg-secondary w-4' : 'bg-white/50'}`;
+                dot.onclick = () => goToSlide(idx);
+                dotsContainer.appendChild(dot);
+            });
+        }
+        
+        updateCarouselUI();
+        
+        const modal = document.getElementById('carousel-modal');
+        const content = document.getElementById('carousel-modal-content');
+        modal.classList.remove('pointer-events-none', 'opacity-0');
+        modal.classList.add('opacity-100');
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+        document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCarouselModal() {
+        const modal = document.getElementById('carousel-modal');
+        const content = document.getElementById('carousel-modal-content');
+        modal.classList.add('pointer-events-none', 'opacity-0');
+        modal.classList.remove('opacity-100');
+        content.classList.add('scale-95');
+        content.classList.remove('scale-100');
+        document.body.classList.remove('overflow-hidden');
+        // Scroll to quiz after closing
+        scrollToElement('#diagnostic-funnel');
+    }
+
+    function updateCarouselUI() {
+        const slidesContainer = document.getElementById('carousel-slides');
+        if (slidesContainer) {
+            slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        
+        const currentData = slidesData[currentSlide];
+        document.getElementById('carousel-title').textContent = currentData.title;
+        document.getElementById('carousel-desc').textContent = currentData.desc;
+        
+        // Update dots styling
+        const dots = document.querySelectorAll('#carousel-dots button');
+        dots.forEach((dot, idx) => {
+            if (idx === currentSlide) {
+                dot.className = 'w-2 h-2 rounded-full transition-all duration-300 bg-secondary w-4';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full transition-all duration-300 bg-white/50';
+            }
+        });
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slidesData.length;
+        updateCarouselUI();
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + slidesData.length) % slidesData.length;
+        updateCarouselUI();
+    }
+
+    function goToSlide(idx) {
+        currentSlide = idx;
+        updateCarouselUI();
+    }
+
+    function openCarouselModalByCurrentStep() {
+        if (currentQuizStep === 1) {
+            const checkedBoxes = Array.from(document.querySelectorAll('input[name="queixas"]:checked'));
+            const lastChecked = checkedBoxes.length > 0 ? checkedBoxes[checkedBoxes.length - 1].value : 'testa';
+            if (lastChecked === 'testa') openCarouselModal(0);
+            if (lastChecked === 'glabela') openCarouselModal(1);
+            if (lastChecked === 'olhos') openCarouselModal(2);
+            if (lastChecked === 'pescoco') openCarouselModal(3);
+        } else {
+            openCarouselModal(currentQuizStep + 2); // Step 2 -> Slide 4, Step 3 -> Slide 5, Step 4 -> Slide 6
+        }
+    }
+
+    function scrollToElement(selector) {
+        const target = document.querySelector(selector);
+        if (target) {
+            window.scrollTo({
+                top: target.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+    }
+
+    // Initialize plan buttons links on load
+    initializePlanButtons();
 </script>
 
-<!-- Lightbox Modal -->
-<div id="results-modal" class="fixed inset-0 z-[200] bg-primary/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
-    <button id="modal-close" class="absolute top-6 right-6 text-white/80 hover:text-white focus:outline-none p-2" aria-label="Fechar Modal">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+<!-- Unified Carousel Modal for Before/After Results -->
+<div id="carousel-modal" class="fixed inset-0 z-[250] bg-primary/90 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+    <!-- Close Button -->
+    <button onclick="closeCarouselModal()" class="absolute top-6 right-6 text-white/80 hover:text-white focus:outline-none p-2 z-50">
+        <span class="material-symbols-outlined text-4xl">close</span>
     </button>
     
-    <div class="max-w-4xl w-full bg-white border border-secondary/20 shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row max-h-[90vh] md:max-h-[80vh] transform scale-95 transition-transform duration-300" id="modal-content">
-        <!-- Image Container -->
-        <div class="w-full md:w-2/3 h-[50vh] md:h-full bg-black relative flex items-center justify-center">
-            <img id="modal-img" src="" alt="Resultado Ampliado" class="w-full h-full object-contain"/>
-        </div>
-        <!-- Description Container -->
-        <div class="w-full md:w-1/3 p-8 md:p-12 flex flex-col justify-between bg-surface">
-            <div>
-                <span class="text-[10px] font-bold text-secondary uppercase letter-spacing-widest block mb-4">Caso Clínico Ampliado</span>
-                <h3 id="modal-title" class="headline-font text-3xl text-primary mb-6"></h3>
-                <p id="modal-desc" class="text-on-surface-variant text-sm leading-relaxed mb-8"></p>
+    <!-- Modal Wrapper -->
+    <div class="max-w-4xl w-full bg-white border border-secondary/25 shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row max-h-[95vh] md:max-h-[80vh] transform scale-95 transition-transform duration-300 relative" id="carousel-modal-content">
+        
+        <!-- Left: Image Slider Panel -->
+        <div class="w-full md:w-2/3 h-[35vh] md:h-[60vh] bg-black relative flex items-center justify-center overflow-hidden group">
+            
+            <!-- Slides Container -->
+            <div id="carousel-slides" class="w-full h-full flex transition-transform duration-500 ease-in-out">
+                <!-- Slide 1 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="resultado_final_4.jpg" class="w-full h-full object-contain" alt="Rugas Frontais">
+                    <span class="absolute top-4 left-4 bg-primary/95 text-on-primary text-[8px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
+                </div>
+                <!-- Slide 2 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="resultado_final_2.jpg" class="w-full h-full object-contain" alt="Glabela">
+                    <span class="absolute top-4 left-4 bg-primary/95 text-on-primary text-[8px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
+                </div>
+                <!-- Slide 3 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="resultado_final_1.jpg" class="w-full h-full object-contain" alt="Olhos">
+                    <span class="absolute top-4 left-4 bg-primary/95 text-on-primary text-[8px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
+                </div>
+                <!-- Slide 4 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="resultado_final_6.jpg" class="w-full h-full object-contain" alt="Pescoço">
+                    <span class="absolute top-4 left-4 bg-primary/95 text-on-primary text-[8px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
+                </div>
+                <!-- Slide 5 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="resultado_final_7.jpg" class="w-full h-full object-contain" alt="Harmonia">
+                    <span class="absolute top-4 left-4 bg-primary/95 text-on-primary text-[8px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
+                </div>
+                <!-- Slide 6 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="resultado_final_8.jpg" class="w-full h-full object-contain" alt="Prevenção">
+                    <span class="absolute top-4 left-4 bg-primary/95 text-on-primary text-[8px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
+                </div>
+                <!-- Slide 7 -->
+                <div class="w-full h-full flex-shrink-0 relative">
+                    <img src="resultado_final_9.jpg" class="w-full h-full object-contain" alt="Acompanhamento">
+                    <span class="absolute top-4 left-4 bg-primary/95 text-on-primary text-[8px] font-bold px-3 py-1.5 letter-spacing-widest uppercase rounded-sm">ANTES & DEPOIS</span>
+                </div>
             </div>
             
-            <a class="block w-full bg-primary text-on-primary text-[11px] font-bold py-5 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase rounded-sm" href="https://wa.me/5581981803520?text=Ol%C3%A1%21%20Vi%20o%20resultado%20no%20site%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">
-                QUERO UM RESULTADO ASSIM
-            </a>
+            <!-- Navigation Arrows -->
+            <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white rounded-full p-2 focus:outline-none transition-all z-10">
+                <span class="material-symbols-outlined text-2xl">chevron_left</span>
+            </button>
+            <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white rounded-full p-2 focus:outline-none transition-all z-10">
+                <span class="material-symbols-outlined text-2xl">chevron_right</span>
+            </button>
+            
+            <!-- Dots indicator -->
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10" id="carousel-dots">
+                <!-- dots generated dynamically -->
+            </div>
+        </div>
+        
+        <!-- Right: Text & Details Panel -->
+        <div class="w-full md:w-1/3 p-8 md:p-10 flex flex-col justify-between bg-surface">
+            <div>
+                <span class="text-[9px] font-bold text-secondary uppercase letter-spacing-widest block mb-4">Galeria de Casos Clínicos</span>
+                <h3 id="carousel-title" class="headline-font text-2xl md:text-3xl text-primary mb-4 leading-tight">Carregando...</h3>
+                <p id="carousel-desc" class="text-on-surface-variant text-xs md:text-sm leading-relaxed mb-6 font-light"></p>
+            </div>
+            
+            <button onclick="closeCarouselModal()" class="w-full bg-primary text-on-primary text-[10px] font-bold py-4 letter-spacing-widest text-center hover:bg-secondary transition-all uppercase rounded-sm active:scale-95">
+                Voltar ao Diagnóstico
+            </button>
         </div>
     </div>
 </div>
